@@ -1,6 +1,6 @@
 # Windows DNS
 
-Windows `dnscrypt-proxy` installation, filtering, and migration utilities.
+Windows `dnscrypt-proxy` installation and filtering utilities.
 
 - `setup-dns.ps1`: installs and configures the service.
 - `dns-network.ps1`: setup networking helpers, including the stripped-Windows fallback.
@@ -11,8 +11,6 @@ Windows `dnscrypt-proxy` installation, filtering, and migration utilities.
 - `blocked-names.txt`: custom and scheduled blocking rules.
 - `allowed-names.txt`: blocking exceptions.
 - `cloaking-rules.txt`: DNS aliases and safe-search rules.
-- `uninstall-hosts.ps1`: restores the hosts file after migration.
-- `uninstall-dns.ps1`: removes the DNS service setup.
 - `TROUBLESHOOTING.md`: networking prerequisites and optional Windows component repair.
 - `tests/dns-network.Tests.ps1`: local DNS probes and simulated cutover/rollback tests.
 - `tests/dns-download.Tests.ps1`: release API and public-page fallback tests.
@@ -25,11 +23,5 @@ before installing, verifies each local listener before cutover, and preserves
 automatic versus static DNS separately for IPv4 and IPv6 during rollback.
 Previous DNS servers remain configured as fallbacks; they can bypass filtering
 if the local resolver is unavailable.
-
-Run `uninstall-dns.ps1` from an elevated PowerShell prompt. If the NetAdapter
-or DnsClient cmdlets are unavailable, it uses CIM and `netsh.exe` to reset DNS
-for both IP families. It backs up static DNS settings before changing adapters
-and attempts to restore them if reset or DNS verification fails, leaving the
-service running. CIM and the Windows networking executables must be available.
 
 Operating rules: `AGENTS.md`.
